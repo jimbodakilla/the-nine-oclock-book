@@ -459,6 +459,7 @@ function anchorNight() {
 function thisWeek() { const a = anchorNight(); return M.nights.filter((n) => n.week === a.week); }
 function thisSeason() { const a = anchorNight(); return M.nights.filter((n) => (n.season || 0) === (a.season || 0)); }
 const markWord = (season) => (season >= 2 ? "frame" : "stitch");
+const markColor = (season) => (season >= 3 ? "pink" : "gold");
 function homeNights() {
   const week = thisWeek(), earlier = M.nights.filter((n) => n.date < (week[0] || {}).date);
   return [...week, ...earlier.slice(-EARLIER_ON_HOME)];
@@ -515,7 +516,7 @@ function cardHTML(night) {
   const wd = d.toLocaleDateString("en-US", { weekday: "short", timeZone: "UTC" }).toUpperCase();
   const wdLong = dayName(night.date);
   const chip = done ? "✓ Read" : s === "open" ? (today ? "Tonight ✦" : "Open") : today ? "Tonight" : s === "tomorrow" ? "🔒 9 pm" : "Opens " + d.toLocaleDateString("en-US", { weekday: "short", timeZone: "UTC" });
-  const status = done ? ((night.season || 0) >= 1 ? "✓ Read · gold " + markWord(night.season) + " earned" : "✓ Read") : s === "open" ? (today ? "Open now ✦" : "Ready to read")
+  const status = done ? ((night.season || 0) >= 1 ? "✓ Read · " + markColor(night.season) + " " + markWord(night.season) + " earned" : "✓ Read") : s === "open" ? (today ? "Open now ✦" : "Ready to read")
     : today ? "Tonight at 9:00 pm" : s === "tomorrow" ? "🔒 Opens tomorrow at 9:00 pm" : `Opens ${wdLong} at 9:00 pm`;
   const title = s === "later" ? "A surprise…" : shortTitle(cv.title || "");
   const inner = s === "later" ? `<div class="art">` : artFor(night);
@@ -529,7 +530,7 @@ function render() {
   const season = thisSeason(), sw = markWord((anchorNight().season) || 0);
   const rs = readSet(), readCount = season.filter((n) => stateOf(n) === "open" && rs.has(n.n)).length;
   $("stitches").innerHTML = season.map((n) => `<i class="${stateOf(n) === "open" && rs.has(n.n) ? "on" : ""}" title="Episode ${n.n}"></i>`).join("");
-  $("stitchNote").textContent = innerWidth < 560 ? `${readCount}/${season.length} ✦` : `${readCount} of ${season.length} gold ${sw}s`;
+  $("stitchNote").textContent = innerWidth < 560 ? `${readCount}/${season.length} ✦` : `${readCount} of ${season.length} ${markColor(anchorNight().season || 0)} ${sw}s`;
   $("previewPill").classList.toggle("hidden", !M.preview);
   if (META && META.series) $("series").textContent = META.series;
   // ---- tonight hero ----
@@ -730,7 +731,7 @@ function drawEnd() {
   const fresh = markRead(n), night = M.nights.find((x) => x.n === n);
   const wk = M.nights.filter((x) => (x.season || 0) === (night.season || 0)), rs = readSet(), got = wk.filter((x) => rs.has(x.n)).length;
   const mw = markWord(night.season || 0);
-  const stitch = (night.season || 0) >= 1 ? `<div class="newstitch${fresh ? " fresh" : ""}"><span class="st">${wk.map((x) => `<i class="${rs.has(x.n) ? "on" : ""}${x.n === n ? " me" : ""}"></i>`).join("")}</span>${fresh ? "A new gold " + mw + "!" : "Gold " + mw + " earned"} · ${got} of ${wk.length}</div>` : "";
+  const stitch = (night.season || 0) >= 1 ? `<div class="newstitch${fresh ? " fresh" : ""}"><span class="st">${wk.map((x) => `<i class="${rs.has(x.n) ? "on" : ""}${x.n === n ? " me" : ""}"></i>`).join("")}</span>${fresh ? "A new " + markColor(night.season || 0) + " " + mw + "!" : (markColor(night.season || 0) === "pink" ? "Pink " : "Gold ") + mw + " earned"} · ${got} of ${wk.length}</div>` : "";
   render();
   const el = $("page"); el.className = "page noimg"; el.style.backgroundImage = "";
   el.innerHTML = `<div class="endcard"><h3>The End</h3>${stitch}

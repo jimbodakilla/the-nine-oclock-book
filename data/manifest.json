@@ -2,7 +2,7 @@
  "v": 1,
  "salt": "MOoOBjiNFAFCF/qkiS8h4g==",
  "iter": 310000,
- "check": "xSvY5+MueTFXx6mWOmCoxe1RLdDpyFPhMUgxYR6wdwso+v4N7lTFljU=",
+ "check": "ogZd7lqKjY99xs/OqJ11NbjrWbaUuc7u+82b9wcR16194ROiCGZjr2s=",
  "tz": "America/New_York",
  "unlockHour": 21,
  "preview": false,
@@ -177,12 +177,22 @@
    "images": 29,
    "week": 4,
    "season": 2
+  },
+  {
+   "n": 22,
+   "date": "2026-12-03",
+   "pages": 33,
+   "images": 33,
+   "week": 5,
+   "season": 3,
+   "genre": "Mystery"
   }
  ],
  "weekNames": {
   "1": "Volume One",
   "2": "Time Travel",
   "3": "The Family Pages",
-  "4": "The Family Pages"
+  "4": "The Family Pages",
+  "5": "Twelve Kinds of Adventure"
  }
 }
