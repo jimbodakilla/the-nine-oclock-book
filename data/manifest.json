@@ -2,7 +2,7 @@
  "v": 1,
  "salt": "MOoOBjiNFAFCF/qkiS8h4g==",
  "iter": 310000,
- "check": "hgterXDaq/8RCoKfgYkxnz5HuEhkRCwpIZgnXeKD/D5Xc350mhhGTXY=",
+ "check": "kmHBGGqNqWlM2isI/AbbY3U9ysKFR8lmoFW7I7wzp1lXlOTIpsVp620=",
  "tz": "America/New_York",
  "unlockHour": 21,
  "preview": false,
@@ -213,6 +213,15 @@
    "week": 5,
    "season": 3,
    "genre": "Heart"
+  },
+  {
+   "n": 26,
+   "date": "2026-12-07",
+   "pages": 33,
+   "images": 33,
+   "week": 5,
+   "season": 3,
+   "genre": "Competition"
   }
  ],
  "weekNames": {
