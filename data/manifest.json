@@ -2,7 +2,7 @@
  "v": 1,
  "salt": "MOoOBjiNFAFCF/qkiS8h4g==",
  "iter": 310000,
- "check": "kmHBGGqNqWlM2isI/AbbY3U9ysKFR8lmoFW7I7wzp1lXlOTIpsVp620=",
+ "check": "5oDH2IolZ8POypAdth9c68U1OYErGxKDPKfiN0ObBwDsZLHZqOAZhRk=",
  "tz": "America/New_York",
  "unlockHour": 21,
  "preview": false,
@@ -222,6 +222,15 @@
    "week": 5,
    "season": 3,
    "genre": "Competition"
+  },
+  {
+   "n": 27,
+   "date": "2026-12-08",
+   "pages": 36,
+   "images": 36,
+   "week": 5,
+   "season": 3,
+   "genre": "Sci-Fi"
   }
  ],
  "weekNames": {
