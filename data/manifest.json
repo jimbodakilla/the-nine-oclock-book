@@ -2,7 +2,7 @@
  "v": 1,
  "salt": "MOoOBjiNFAFCF/qkiS8h4g==",
  "iter": 310000,
- "check": "6EWm9oQnKzYIMF87AquahAYOYDYHCur2VsTeYSvoIKV8A0oQzxl4yHc=",
+ "check": "UebpnG4rMseb3h3Zi9VBtUyPd66kHhdNbhX/d2H1MifwD+hgXOSQ0/E=",
  "tz": "America/New_York",
  "unlockHour": 21,
  "preview": false,
@@ -231,6 +231,15 @@
    "week": 5,
    "season": 3,
    "genre": "Sci-Fi"
+  },
+  {
+   "n": 28,
+   "date": "2026-12-10",
+   "pages": 35,
+   "images": 35,
+   "week": 5,
+   "season": 3,
+   "genre": "Legend"
   }
  ],
  "weekNames": {
